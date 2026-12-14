@@ -3,7 +3,7 @@ import { Resend } from 'resend'
 type VercelRequest = { method?: string; body?: unknown }
 type VercelResponse = { status: (code: number) => VercelResponse; json: (body: Record<string, string>) => void }
 
-const recipient = process.env.CONTACT_EMAIL ?? 'komal.bhagat@bdeltech.com'
+const recipient = process.env.CONTACT_EMAIL ?? 'contact@bdeltech.com'
 const sender = process.env.RESEND_FROM_EMAIL ?? 'Bdeltech website <contact@bdeltech.com>'
 
 type ContactPayload = {

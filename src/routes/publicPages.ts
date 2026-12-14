@@ -1,0 +1,84 @@
+import type { ComponentType } from 'react'
+import HomePage from '../pages/HomePage'
+import AboutPage from '../pages/AboutPage'
+import ServicesPage from '../pages/ServicesPage'
+import SolutionsPage from '../pages/SolutionsPage'
+import IndustriesPage from '../pages/IndustriesPage'
+import WorkPage from '../pages/WorkPage'
+import InsightsPage from '../pages/InsightsPage'
+import CareersPage from '../pages/CareersPage'
+import ContactPage from '../pages/ContactPage'
+
+type PublicPage = {
+  path: string
+  label: string
+  title: string
+  description: string
+  Component: ComponentType
+}
+
+export const publicPages: PublicPage[] = [
+  {
+    path: '/',
+    label: 'Home',
+    title: 'bdeltech | Technology Consulting, AI & Digital Transformation',
+    description: 'bdeltech is a technology partner offering software development, AI and automation, digital transformation, digital marketing and project delivery services.',
+    Component: HomePage,
+  },
+  {
+    path: '/about',
+    label: 'About Us',
+    title: 'About Us | bdeltech',
+    description: 'Meet bdeltech, a technology and digital services company that helps organisations build, modernise and scale digital products.',
+    Component: AboutPage,
+  },
+  {
+    path: '/services',
+    label: 'Services',
+    title: 'Technology Services, AI & Automation | bdeltech',
+    description: 'Explore bdeltech services in software development, AI strategy and automation, cloud modernisation, digital commerce, delivery, marketing and testing.',
+    Component: ServicesPage,
+  },
+  {
+    path: '/solutions',
+    label: 'Solutions',
+    title: 'Digital Transformation & Business Solutions | bdeltech',
+    description: 'Explore bdeltech solutions for enterprise modernisation, e-commerce transformation, AI adoption and digital product development.',
+    Component: SolutionsPage,
+  },
+  {
+    path: '/industries',
+    label: 'Industries',
+    title: 'Industries We Serve | bdeltech',
+    description: 'See how bdeltech supports retail, healthcare, manufacturing, financial services and technology businesses with engineering and digital delivery.',
+    Component: IndustriesPage,
+  },
+  {
+    path: '/work',
+    label: 'Case Studies',
+    title: 'Case Studies in Technology & Digital Delivery | bdeltech',
+    description: 'Explore selected bdeltech projects in e-commerce, enterprise modernisation, AI-powered support, product development and cloud migration.',
+    Component: WorkPage,
+  },
+  {
+    path: '/insights',
+    label: 'Insights',
+    title: 'Technology, AI & Digital Transformation Insights | bdeltech',
+    description: 'Read bdeltech perspectives on AI in business, software modernisation, digital customer experiences and workplace automation.',
+    Component: InsightsPage,
+  },
+  {
+    path: '/careers',
+    label: 'Careers',
+    title: 'Technology Careers & Open Roles | bdeltech',
+    description: 'Explore open roles, team culture and professional growth at bdeltech. Find a role and start a conversation with the talent team.',
+    Component: CareersPage,
+  },
+  {
+    path: '/contact',
+    label: 'Contact Us',
+    title: 'Contact Us | bdeltech',
+    description: 'Contact bdeltech in Bangalore to discuss your software development, AI and automation, cloud modernisation or digital transformation project.',
+    Component: ContactPage,
+  },
+]

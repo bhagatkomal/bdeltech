@@ -1,15 +1,11 @@
 import { Link } from 'react-router'
 import workspace from '../assets/about-original-2.jpg'
-import reference from '../assets/services-redesign-source.png'
-import homeReference from '../assets/home-figma-source.png'
-import FigmaImageRegion from '../components/ui/FigmaImageRegion'
+import CardIcon from '../components/ui/CardIcon'
 import Icon from '../components/ui/Icon'
 import { serviceOfferings } from '../data/services'
-import usePageTitle from '../hooks/usePageTitle'
 import '../styles/services.css'
 
 export default function ServicesPage() {
-  usePageTitle('Services')
   return (
     <div className="services-page">
       <div className="container">
@@ -26,9 +22,9 @@ export default function ServicesPage() {
         </section>
 
         <section className="service-offerings" aria-label="Our technology services">
-          {serviceOfferings.map(({ title, description, image, iconSource }) => (
-            <article className="service-offering" key={title}>
-              <FigmaImageRegion className="service-offering-icon" region={image} source={iconSource === 'home' ? homeReference : reference} sourceWidth={iconSource === 'home' ? 1553 : 2360} alt="" />
+          {serviceOfferings.map(({ id, title, description, image }) => (
+            <article className="service-offering" id={id} key={id}>
+              <CardIcon className="service-offering-icon" src={image} />
               <h2>{title}</h2>
               <p>{description}</p>
             </article>

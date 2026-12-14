@@ -1,14 +1,10 @@
 import desk from '../assets/solutions-original-0.jpg'
-import source from '../assets/solutions-figma-source.png'
-import homeSource from '../assets/home-figma-source.png'
 import ContactCallout from '../components/ui/ContactCallout'
-import FigmaImageRegion from '../components/ui/FigmaImageRegion'
+import CardIcon from '../components/ui/CardIcon'
 import { solutions } from '../data/solutions'
-import usePageTitle from '../hooks/usePageTitle'
 import '../styles/solutions.css'
 
 export default function SolutionsPage() {
-  usePageTitle('Solutions')
   return (
     <div className="solutions-page">
       <div className="container">
@@ -25,9 +21,9 @@ export default function SolutionsPage() {
         </section>
 
         <section className="solution-offerings" aria-label="Our digital solutions">
-          {solutions.map(({ title, description, image, imageSource }) => (
+          {solutions.map(({ title, description, image }) => (
             <article className="solution-card" key={title}>
-              <FigmaImageRegion className="solution-card-icon" region={image} source={imageSource === 'home' ? homeSource : source} sourceWidth={imageSource === 'home' ? 1553 : 2560} alt="" />
+              <CardIcon className="solution-card-icon" src={image} />
               <h2>{title}</h2><p>{description}</p>
             </article>
           ))}

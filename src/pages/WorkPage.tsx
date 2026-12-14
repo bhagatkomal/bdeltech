@@ -2,11 +2,9 @@ import { Link } from 'react-router'
 import desk from '../assets/solutions-original-0.jpg'
 import Icon from '../components/ui/Icon'
 import { workProjects } from '../data/work'
-import usePageTitle from '../hooks/usePageTitle'
 import '../styles/work.css'
 
 export default function WorkPage() {
-  usePageTitle('Work')
   return (
     <div className="work-page">
       <div className="container">
@@ -20,9 +18,9 @@ export default function WorkPage() {
         </section>
 
         <section className="work-projects" aria-label="Selected projects">
-          {workProjects.map(({ category, title, description, image }) => (
+          {workProjects.map(({ category, title, description, image, imageAlt }) => (
             <article className="work-project" key={title}>
-              <img className="work-project-photo" src={image} alt="" loading="lazy" />
+              <img className="work-project-photo" src={image} alt={imageAlt} loading="lazy" decoding="async" />
               <div className="work-project-copy">
                 <p className="eyebrow">{category}</p>
                 <h2>{title}</h2>

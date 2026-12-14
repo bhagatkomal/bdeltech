@@ -4,11 +4,9 @@ import { Link } from 'react-router'
 import workspace from '../assets/about-original-2.jpg'
 import Icon from '../components/ui/Icon'
 import { insightCategories, insights } from '../data/insights'
-import usePageTitle from '../hooks/usePageTitle'
 import '../styles/insights.css'
 
 export default function InsightsPage() {
-  usePageTitle('Insights')
   const [category, setCategory] = useState<string>('All')
   const [selectedInsight, setSelectedInsight] = useState<(typeof insights)[number] | null>(null)
   const [subscriptionMessage, setSubscriptionMessage] = useState('')
@@ -29,7 +27,7 @@ export default function InsightsPage() {
             <h1 id="insights-page-title"><span>Ideas, trends & </span><span>perspectives.</span></h1>
             <p className="insights-summary">Explore the latest articles, industry insights and technology trends to stay ahead of what’s next.</p>
           </div>
-          <img className="insights-hero-photo" src={workspace} alt="Laptop in a thoughtful workspace" fetchPriority="high" />
+          <img className="insights-hero-photo" src={workspace} alt="Laptop on a wooden desk beside plants and a lounge chair" fetchPriority="high" />
         </section>
 
         <section aria-label="Latest insights">
@@ -40,7 +38,7 @@ export default function InsightsPage() {
           <div className="insights-grid">
             {visibleInsights.map(insight => (
               <article className="insight-card" key={insight.title}>
-                <img src={insight.image} alt="" loading="lazy" />
+                <img src={insight.image} alt={insight.imageAlt} loading="lazy" decoding="async" />
                 <div className="insight-card-copy">
                   <p className="eyebrow">{insight.category}</p>
                   <h2>{insight.title}</h2>
@@ -58,7 +56,7 @@ export default function InsightsPage() {
             <h2 id="newsletter-title">Get our latest insights.</h2>
             <p>Trends, thinking and practical advice—straight to your inbox.</p>
           </div>
-          <form onSubmit={subscribe} className="insights-subscribe">
+          <form method="post" onSubmit={subscribe} className="insights-subscribe">
             <label className="insights-screen-reader" htmlFor="newsletter-email">Email address</label>
             <div className="insights-subscribe-fields">
               <input id="newsletter-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required aria-describedby="newsletter-status" />

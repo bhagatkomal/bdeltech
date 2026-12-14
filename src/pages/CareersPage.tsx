@@ -8,13 +8,11 @@ import trophy from '../assets/careers-trophy.svg'
 import briefcase from '../assets/careers-briefcase-business.svg'
 import Icon from '../components/ui/Icon'
 import { careerBenefits, careerPositions, careerStatistics } from '../data/careers'
-import usePageTitle from '../hooks/usePageTitle'
 import '../styles/careers.css'
 
 const benefitIcons = [graduation, users, globe, trophy]
 
 export default function CareersPage() {
-  usePageTitle('Careers')
   const [selectedRole, setSelectedRole] = useState<string | null>(null)
 
   return (

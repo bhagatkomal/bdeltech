@@ -1,11 +1,12 @@
+import missionIcon from '../assets/card-icons/missionIcon.webp?no-inline'
+import visionIcon from '../assets/card-icons/visionIcon.webp?no-inline'
+import valuesIcon from '../assets/card-icons/valuesIcon.webp?no-inline'
 import { Link } from 'react-router'
 import office from '../assets/about-original-0.jpg'
 import team from '../assets/home-team.jpg'
 import workspace from '../assets/about-original-2.jpg'
-import source from '../assets/about-redesign-source.png'
-import FigmaImageRegion from '../components/ui/FigmaImageRegion'
+import CardIcon from '../components/ui/CardIcon'
 import Icon from '../components/ui/Icon'
-import usePageTitle from '../hooks/usePageTitle'
 import '../styles/about.css'
 
 const statistics = [
@@ -14,13 +15,12 @@ const statistics = [
   { value: '100+', label: 'Happy clients' },
 ]
 const principles = [
-  { title: 'Our Mission', description: 'To make technology simpler, more accessible and more valuable for businesses.', region: { x: 858, y: 1668, width: 44, height: 44 } },
-  { title: 'Our Vision', description: 'To become a trusted partner for organisations looking to build, modernise and grow.', region: { x: 1550, y: 1668, width: 44, height: 44 } },
-  { title: 'Our Values', description: 'Customer first. Ownership. Transparency. Continuous innovation.', region: { x: 858, y: 2050, width: 44, height: 44 } },
+  { title: 'Our Mission', description: 'To make technology simpler, more accessible and more valuable for businesses.', image: missionIcon },
+  { title: 'Our Vision', description: 'To become a trusted partner for organisations looking to build, modernise and grow.', image: visionIcon },
+  { title: 'Our Values', description: 'Customer first. Ownership. Transparency. Continuous innovation.', image: valuesIcon },
 ]
 
 export default function AboutPage() {
-  usePageTitle('About')
   return (
     <div className="about-page">
       <div className="container">
@@ -46,9 +46,9 @@ export default function AboutPage() {
         <section id="team" className="about-principles" aria-label="Our team and principles">
           <img className="about-team-photo" src={team} alt="Colleagues discussing a project around an office table" loading="lazy" />
           <div className="about-principle-cards">
-            {principles.map(({ title, description, region }) => (
+            {principles.map(({ title, description, image }) => (
               <article className="about-principle-card" key={title}>
-                <FigmaImageRegion className="about-principle-icon" source={source} sourceWidth={2267} region={region} alt="" />
+                <CardIcon className="about-principle-icon" src={image} />
                 <h2>{title}</h2><p>{description}</p>
               </article>
             ))}

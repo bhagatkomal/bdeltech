@@ -6,14 +6,12 @@ import phone from '../assets/contact-phone.svg'
 import pin from '../assets/contact-map-pin.svg'
 import quote from '../assets/contact-quote.svg'
 import Icon from '../components/ui/Icon'
-import usePageTitle from '../hooks/usePageTitle'
 import '../styles/contact.css'
 
-const contactEmail = 'komal.bhagat@bdeltech.com'
+const contactEmail = 'contact@bdeltech.com'
 const services = ['Software development', 'AI & automation', 'Cloud modernisation', 'Digital transformation']
 
 export default function ContactPage() {
-  usePageTitle('Contact')
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [statusMessage, setStatusMessage] = useState('')
 
@@ -66,7 +64,7 @@ export default function ContactPage() {
           <img className="contact-hero-photo" src={office} alt="A team collaborating in a bright meeting room with large windows" fetchPriority="high" />
         </section>
         <div className="contact-content">
-          <form className="contact-form" onSubmit={prepareMessage} aria-label="Contact bdeltech" aria-describedby="contact-form-status" onChange={() => { if (status !== 'sending') { setStatus('idle'); setStatusMessage('') } }}>
+          <form className="contact-form" method="post" onSubmit={prepareMessage} aria-label="Contact bdeltech" aria-describedby="contact-form-status" onChange={() => { if (status !== 'sending') { setStatus('idle'); setStatusMessage('') } }}>
             <div className="contact-form-fields">
               <label htmlFor="contact-name">Name <span aria-hidden="true">*</span>
                 <input id="contact-name" name="name" placeholder="Your name" autoComplete="name" maxLength={120} required onChange={event => event.currentTarget.setCustomValidity('')} />
@@ -90,11 +88,10 @@ export default function ContactPage() {
           <aside className="contact-details" aria-label="Contact details">
             <dl className="contact-details-list">
               <div><span className="contact-detail-icon"><img src={mail} alt="" width="24" height="24" /></span><div><dt>Email</dt><dd><a href={`mailto:${contactEmail}`}>{contactEmail}</a></dd></div></div>
-              <div><span className="contact-detail-icon"><img src={phone} alt="" width="24" height="24" /></span><div><dt>Phone</dt><dd><a href="tel:+919876543210">+91 98765 43210</a></dd></div></div>
-              <div><span className="contact-detail-icon"><img src={pin} alt="" width="24" height="24" /></span><div><dt>Location</dt><dd>New Delhi, India</dd></div></div>
+              <div><span className="contact-detail-icon"><img src={phone} alt="" width="24" height="24" /></span><div><dt>Phone</dt><dd><a href="tel:+919739888080">9739 888 080</a></dd></div></div>
+              <div><span className="contact-detail-icon"><img src={pin} alt="" width="24" height="24" /></span><div><dt>Location</dt><dd>Bangalore, India</dd></div></div>
             </dl>
             <blockquote className="contact-quote"><img src={quote} alt="" width="24" height="24" /><p>“Technology should feel like momentum, not friction.”</p></blockquote>
-            <div className="contact-location-art" aria-hidden="true"><span><img src={pin} alt="" width="24" height="24" /></span></div>
           </aside>
         </div>
       </div>

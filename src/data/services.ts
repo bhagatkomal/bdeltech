@@ -1,19 +1,12 @@
+import qualityIcon from '../assets/card-icons/qualityIcon.webp?no-inline'
 import { services } from './home'
-import type { ImageRegion } from '../components/ui/FigmaImageRegion'
 
-type ServiceOffering = {
-  title: string
-  description: string
-  image: ImageRegion
-  iconSource: 'home' | 'services'
-}
-
-export const serviceOfferings: ServiceOffering[] = [
-  ...services.map((service) => ({ ...service, iconSource: 'home' as const })),
+export const serviceOfferings = [
+  ...services,
   {
+    id: 'quality-engineering',
     title: 'Quality Engineering',
     description: 'Functional testing, automation, API testing, and security assurance.',
-    image: { x: 170, y: 2328, width: 72, height: 72 },
-    iconSource: 'services',
+    image: qualityIcon,
   },
 ]

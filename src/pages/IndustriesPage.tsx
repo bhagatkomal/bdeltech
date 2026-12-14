@@ -1,14 +1,10 @@
 import building from '../assets/home-building.jpg'
-import source from '../assets/industries-figma-source.png'
-import homeSource from '../assets/home-figma-source.png'
 import ContactCallout from '../components/ui/ContactCallout'
-import FigmaImageRegion from '../components/ui/FigmaImageRegion'
+import CardIcon from '../components/ui/CardIcon'
 import { industrySectors } from '../data/industries'
-import usePageTitle from '../hooks/usePageTitle'
 import '../styles/industries.css'
 
 export default function IndustriesPage() {
-  usePageTitle('Industries')
   return (
     <div className="industries-page">
       <div className="container">
@@ -26,10 +22,10 @@ export default function IndustriesPage() {
             <article className="industry-sector-card" key={title}>
               {imageSource === 'home' ? (
                 <span className="industry-sector-icon industry-sector-icon--additional">
-                  <FigmaImageRegion className="industry-sector-glyph" region={image} source={homeSource} sourceWidth={1553} alt="" />
+                  <CardIcon className="industry-sector-glyph" src={image} />
                 </span>
               ) : (
-                <FigmaImageRegion className="industry-sector-icon" region={image} source={source} sourceWidth={2560} alt="" />
+                <CardIcon className="industry-sector-icon" src={image} />
               )}
               <h2>{title}</h2><p>{description}</p>
             </article>

@@ -1,5 +1,5 @@
 import { industries } from '../../data/home'
-import HomeImage from './HomeImage'
+import CardIcon from '../ui/CardIcon'
 
 export default function Industries() {
   return (
@@ -8,7 +8,7 @@ export default function Industries() {
         <p className="eyebrow">Industries</p>
         <h2 id="industries-title">Expertise that understands your world.</h2>
         <div className="home-industries-grid">
-          {industries.map(({ title, image }) => <article className="home-industry-card" key={title}><HomeImage className="home-industry-icon" region={image} /><h3>{title}</h3></article>)}
+          {industries.map(({ title, image }) => <article className="home-industry-card" key={title}><CardIcon className="home-industry-icon" src={image} /><h3>{title}</h3></article>)}
         </div>
       </div>
     </section>

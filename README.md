@@ -23,7 +23,7 @@ The contact form posts to `api/contact.ts`, a Vercel serverless function that se
 
 - `RESEND_API_KEY`: your Resend API key
 - `RESEND_FROM_EMAIL`: a sender address from a domain verified in Resend
-- `CONTACT_EMAIL`: the inbox that receives contact submissions (defaults to `komal.bhagat@bdeltech.com`)
+- `CONTACT_EMAIL`: the inbox that receives contact submissions (defaults to `contact@bdeltech.com`)
 
 Copy `.env.example` to `.env.local` for local development. Keep the Resend API key server-side and never add it to `VITE_` variables.
 
@@ -34,13 +34,28 @@ Copy `.env.example` to `.env.local` for local development. Keep the Resend API k
 - `src/components/ui`: reusable interface components
 - `src/components/home`: home page sections
 - `src/pages`: Home, About, Services, Solutions, Industries, Work, Insights, Careers, Contact, and Not Found
-- `src/routes/AppRoutes.tsx`: route definitions
+- `src/routes/AppRoutes.tsx` and `src/routes/publicPages.ts`: public routes and their page metadata
+- `src/seo`: shared search, social and structured metadata
 - `src/data`: navigation and page content
 - `src/hooks`: reusable React hooks
 - `src/styles`: global and layout styles
 
 Routes: `/`, `/about`, `/services`, `/solutions`, `/industries`, `/work`, `/insights`, `/careers`, and `/contact`; unmatched paths display the Not Found page. Pages implement the supplied Figma designs with responsive layouts and shared navigation.
 
-The Contact form validates input and prepares an email draft using the contact address supplied in the design. Update the contact details before launch. Direct message delivery requires a backend. Insights includes category filtering and article previews; full article content and newsletter delivery are not connected yet. Careers supports role selection and links applications to Contact.
+The Contact form validates input and posts to the Vercel function. Insights includes category filtering and article previews. Full article content and newsletter delivery are pending. Careers supports role selection and links applications to Contact.
 
-For deployment, configure the hosting server to serve `index.html` for application routes so direct links and browser refreshes work.
+## SEO and Vercel deployment
+
+`npm run build` type-checks the project, builds the Vite client, then prerenders the existing React pages and a branded `404.html` into `dist`. React hydrates the generated pages and updates metadata during navigation. Vercel serves extensionless URLs from those files and routes `/api/contact` to the function.
+
+Update titles and descriptions in `src/routes/publicPages.ts`. AI & Automation and the other service offerings use anchors on `/services`. Case Studies uses `/work`. When the public route list changes, run `npm run sitemap` and commit `public/sitemap.xml` with the route changes. The build checks that the sitemap matches the route list. Vite includes it, `robots.txt`, the favicon and the social image in `dist`.
+
+1. In Vercel Project Settings → Domains, assign `bdeltech.com` to Production and remove its existing redirect to `www.bdeltech.com` before reversing the redirect. Set `www.bdeltech.com` to redirect permanently to `bdeltech.com`. See [Vercel’s domain redirect instructions](https://vercel.com/docs/domains/working-with-domains/deploying-and-redirecting).
+2. Deploy using `npm run build` with output directory `dist`. Confirm an apex route returns 200 with page-specific metadata, the same path on `www` redirects to the apex, and an unknown page returns 404.
+3. Verify `/robots.txt` and `/sitemap.xml` on the apex and submit the sitemap in Google Search Console. Send a test enquiry to verify live Resend delivery.
+
+## Verification
+
+- `npm run build` and `npm run lint` passed on Node 24.11.0. `xmllint` validated both sitemap copies, and `cmp` confirmed both crawl files matched the production output.
+- Inspected all nine prerendered pages and the 404 output for metadata, H1s, JSON-LD, internal links and local assets.
+- Chrome verified direct routes without JavaScript and hydration, keyboard navigation, metadata updates, and a mocked contact POST at 1440px and 390px. The contact handler passed local checks for unsupported methods, missing configuration and invalid bodies. Hosted redirects, HTTP 404 behavior and live Resend delivery still need deployment verification.

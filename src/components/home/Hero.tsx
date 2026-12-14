@@ -1,6 +1,7 @@
+import heroNoteIcon from '../../assets/card-icons/heroNoteIcon.webp?no-inline'
 import { Link } from 'react-router'
 import building from '../../assets/home-building.jpg'
-import HomeImage from './HomeImage'
+import CardIcon from '../ui/CardIcon'
 import Icon from '../ui/Icon'
 
 export default function Hero() {
@@ -9,7 +10,7 @@ export default function Hero() {
       <div className="container hero-inner">
         <div className="hero-copy">
           <p className="eyebrow">Your technology partner</p>
-          <h1 id="hero-title">Technology.<br />Delivery.<br /><span>Digital<br />Transformation.</span></h1>
+          <h1 id="hero-title">Technology. <br />Delivery. <br /><span>Digital <br />Transformation.</span></h1>
           <p className="hero-description">We help businesses build, modernise and scale digital solutions through technology, engineering and outcome-driven delivery.</p>
           <div className="hero-actions">
             <Link className="button" to="/contact">Talk to us <Icon name="arrow" /></Link>
@@ -20,7 +21,7 @@ export default function Hero() {
         <div className="hero-visual">
           <div className="hero-orbit" aria-hidden="true" /><div className="hero-small-orbit" aria-hidden="true" />
           <img className="hero-building" src={building} alt="Modern glass office building" fetchPriority="high" />
-          <div className="hero-note"><HomeImage className="hero-note-icon" region={{ x: 1393, y: 307, width: 20, height: 24 }} /><p>Build<br />Modernise<br />Scale</p></div>
+          <div className="hero-note"><CardIcon className="hero-note-icon" src={heroNoteIcon} aspectRatio="20 / 24" /><p>Build<br />Modernise<br />Scale</p></div>
         </div>
       </div>
     </section>
