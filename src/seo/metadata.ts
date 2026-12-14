@@ -1,7 +1,7 @@
 import { serviceOfferings } from '../data/services'
 import { publicPages } from '../routes/publicPages'
 
-export const siteUrl = 'https://bdeltech.com'
+export const siteUrl = 'https://www.bdeltech.com'
 const brand = 'bdeltech'
 const logoUrl = `${siteUrl}/logo-primary.svg`
 const socialImage = `${siteUrl}/social-card.png`

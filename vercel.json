@@ -4,13 +4,5 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "cleanUrls": true,
-  "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.bdeltech.com" }],
-      "destination": "https://bdeltech.com/:path*",
-      "permanent": true
-    }
-  ]
+  "trailingSlash": false
 }
