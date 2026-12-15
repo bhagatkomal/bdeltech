@@ -28,15 +28,15 @@ export const publicPages: PublicPage[] = [
   {
     path: '/about',
     label: 'About Us',
-    title: 'About Us | bdeltech',
-    description: 'Meet bdeltech, a technology and digital services company that helps organisations build, modernise and scale digital products.',
+    title: 'About Us | Enterprise Delivery Experience | bdeltech',
+    description: 'Meet bdeltech, a Bengaluru-based technology company bringing enterprise-grade software delivery, transparent planning and digital solutions to growing businesses.',
     Component: AboutPage,
   },
   {
     path: '/services',
     label: 'Services',
-    title: 'Technology Services, AI & Automation | bdeltech',
-    description: 'Explore bdeltech services in software development, AI strategy and automation, cloud modernisation, digital commerce, delivery, marketing and testing.',
+    title: 'Software Development & Digital Services | bdeltech',
+    description: "Explore bdeltech's software development, digital commerce, websites, delivery leadership and quality engineering services for growing businesses.",
     Component: ServicesPage,
   },
   {

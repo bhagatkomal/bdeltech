@@ -40,6 +40,18 @@ export function getPageMetadata(pathname: string): HeadTag[] {
     })
   }
 
+  if (page.path === '/about') {
+    graph.push({
+      '@type': 'AboutPage',
+      '@id': url,
+      url,
+      name: title,
+      description,
+      about: { '@id': organizationId },
+      isPartOf: { '@id': `${siteUrl}/#website` },
+    })
+  }
+
   if (page.path === '/services') {
     for (const service of serviceOfferings) {
       const serviceUrl = `${url}#${service.id}`
