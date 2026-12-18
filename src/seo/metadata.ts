@@ -1,5 +1,5 @@
 import { serviceOfferings } from '../data/services'
-import { publicPages } from '../routes/publicPages'
+import { companyDescription, publicPages } from '../routes/publicPages'
 
 export const siteUrl = 'https://www.bdeltech.com'
 const brand = 'bdeltech'
@@ -26,8 +26,22 @@ export function getPageMetadata(pathname: string): HeadTag[] {
   const url = new URL(page.path, siteUrl).href
   const { title, description } = page
   const graph: object[] = [
-    { '@type': 'Organization', '@id': organizationId, name: brand, url: `${siteUrl}/`, logo: logoUrl },
-    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: brand, publisher: { '@id': organizationId } },
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: brand,
+      url: `${siteUrl}/`,
+      logo: logoUrl,
+      description: companyDescription,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: brand,
+      alternateName: 'bdeltech.com',
+      publisher: { '@id': organizationId },
+    },
   ]
 
   if (page.path !== '/') {
@@ -70,6 +84,7 @@ export function getPageMetadata(pathname: string): HeadTag[] {
     { tag: 'title', text: title },
     ...Object.entries({
       description,
+      'application-name': brand,
       robots: 'index,follow',
       'twitter:card': 'summary_large_image',
       'twitter:title': title,

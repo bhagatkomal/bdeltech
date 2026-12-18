@@ -17,12 +17,14 @@ type PublicPage = {
   Component: ComponentType
 }
 
+export const companyDescription = 'bdeltech is a Bengaluru-based technology company offering software development, digital commerce, websites, project delivery leadership and quality engineering services.'
+
 export const publicPages: PublicPage[] = [
   {
     path: '/',
     label: 'Home',
-    title: 'bdeltech | Technology Consulting, AI & Digital Transformation',
-    description: 'bdeltech is a technology partner offering software development, AI and automation, digital transformation, digital marketing and project delivery services.',
+    title: 'bdeltech | Software Development & Digital Technology Company',
+    description: companyDescription,
     Component: HomePage,
   },
   {
