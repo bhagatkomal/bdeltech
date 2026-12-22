@@ -32,6 +32,7 @@ export function getPageMetadata(pathname: string): HeadTag[] {
       name: brand,
       url: `${siteUrl}/`,
       logo: logoUrl,
+      email: 'contact@bdeltech.com',
       description: companyDescription,
     },
     {
