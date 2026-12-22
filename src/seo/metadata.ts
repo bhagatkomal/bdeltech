@@ -33,6 +33,7 @@ export function getPageMetadata(pathname: string): HeadTag[] {
       url: `${siteUrl}/`,
       logo: logoUrl,
       email: 'contact@bdeltech.com',
+      sameAs: ['https://www.linkedin.com/company/bdel-tech/'],
       description: companyDescription,
     },
     {
